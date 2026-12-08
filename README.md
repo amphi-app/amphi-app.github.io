@@ -105,7 +105,19 @@ for free:
 After changing any app file, bump `CACHE_NAME` in `sw.js` (`amphi-v8` →
 `amphi-v9`) so installed copies pick up the new version cleanly.
 
-## Weekly data update (maintainer, about once a week)
+## Weekly data update
+
+**Automatic:** every Monday morning, `.github/workflows/weekly-data.yml`
+downloads the whole-school export with the maintainer's ZEUS link, rebuilds
+`data/`, runs the tests and publishes it. The link is the repository secret
+`ZEUS_SCHOOL_ICS_URL` (Settings → Secrets and variables → Actions); it never
+appears in the code or the logs, and the export itself is never committed.
+To update straight away: Actions → Weekly data → Run workflow. If a run fails
+(the link expired, ZEUS was down), GitHub emails the maintainer. To set the
+link: in ZEUS, open **Groupes**, tick only **EPITA**, click **Générer un ICS**
+and copy the link instead of downloading the file.
+
+**By hand** (if the automatic update is off):
 
 1. In ZEUS, open **Groupes**, tick only **EPITA**, click **Générer un ICS**
    and download the file.
